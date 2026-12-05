@@ -326,8 +326,23 @@ tool-use checks and an LLM judge. First results (2026-12-05, Opus):
 
 Honest reading: same quality, ~15–25% fewer turns, but on a fixture this
 small Shipjaw still costs ~15–30% more than a plain session — the token-saving promise is
-aimed at real, larger repos and is **not demonstrated yet** by these
-numbers. Reproduce: `claude plugin eval . --scaffold` (costs ~$3).
+aimed at real, larger repos — see below. Reproduce: `claude plugin eval . --scaffold` (costs ~$3).
+**On a real repo** (a private deployed Shipjaw-adopted app — Next 16 +
+Supabase + Stripe + OpenAI, ~210 source files, ~50 route handlers; snapshot
+of committed files only, cases kept out of this repo):
+
+| Case | With Shipjaw | Without |
+|---|---|---|
+| Protect an OpenAI route (plan) | 3/3 in each of 2 runs of 3 · $0.37–0.41 · 17–18 turns | 1 pass of 2 completed runs · $0.36–0.53 · 16–22 turns |
+| "Where is this project at?" | ~$0.11 · 3–4 turns | ~$0.31 · 7–8 turns |
+
+The orientation question is where the INDEX + handoff contract pays off:
+**~65% cheaper**, half the turns. Neither arm got it fully right — the
+repo's handoff was stale (questions already answered in `decisions.md`);
+Shipjaw now flags that (SessionStart hook via git + a `shipjaw-ask` rule)
+and caught it in 2 of 4 runs, baseline 0 of 6. Small samples — read as
+direction, not proof.
+
 Static footprint (`claude plugin details shipjaw`): ~1.9k tokens always-on
 for the 7 skill descriptions; `shipjaw-ask` ~2.5k when it fires (was ~4.5k before a dedup pass).
 
