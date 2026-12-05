@@ -20,7 +20,10 @@ most).
 1. `documentation/INDEX.md` — its **Open when** column is a hard filter.
    Missing but docs/app exist → repair it; nothing at all → stop, suggest
    build/adopt.
-2. `documentation/handoff.md` if present.
+2. `documentation/handoff.md` if present. It is a snapshot of the last
+   session: before presenting its open questions or next command as still
+   pending, check the newest entries of `knowledge-base/decisions.md` for
+   answers recorded since — a newer decision supersedes the handoff.
 3. Only the 1–2 KB files the task touches; active phase file if needed.
    Never preload `product/`, archives or the full KB.
 4. References: usually **zero**, at most one. Never open
