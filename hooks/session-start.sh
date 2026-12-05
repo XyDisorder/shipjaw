@@ -14,6 +14,17 @@ echo "This repository is a Shipjaw project (documentation/INDEX.md + knowledge-b
 echo "For feature, fix, refactor or next-phase work, use the shipjaw-ask skill: read documentation/INDEX.md first, then at most 1–2 docs it points to — do not re-bootstrap or rescan the whole repo."
 [[ -f "$DOC/handoff.md" ]] && echo "documentation/handoff.md holds the last session's handoff — read it after INDEX.md when resuming."
 
+# Stale handoff: decisions recorded after the last handoff write (real
+# catch: a project's owner answered the handoff's open questions in
+# decisions.md, handoff kept asking them). git-only; silent without git.
+if [[ -f "$DOC/handoff.md" && -f "$DOC/knowledge-base/decisions.md" ]] && command -v git >/dev/null 2>&1; then
+  H_TS="$(git -C "$ROOT" log -1 --format=%ct -- documentation/handoff.md 2>/dev/null || true)"
+  D_TS="$(git -C "$ROOT" log -1 --format=%ct -- documentation/knowledge-base/decisions.md 2>/dev/null || true)"
+  if [[ -n "$H_TS" && -n "$D_TS" && "$D_TS" -gt "$H_TS" ]]; then
+    echo "knowledge-base/decisions.md was committed after handoff.md: read its newest entries before treating the handoff's open questions as still open."
+  fi
+fi
+
 # Stamp lag → suggest shipjaw-upgrade (informational only).
 PLUGIN_VER=""
 [[ -n "${CLAUDE_PLUGIN_ROOT:-}" && -f "$CLAUDE_PLUGIN_ROOT/.claude/skills/shipjaw-build/VERSION" ]] &&
