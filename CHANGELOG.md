@@ -1,5 +1,15 @@
 # skill-my-website changelog
 
+## 2026-12-05b
+
+- **Fix: `npx skills add` silently skipped `shipjaw-ask` and
+  `shipjaw-adopt`.** Found by actually running the install from GitHub
+  after the 2026.12.05 release: both descriptions contained an unquoted
+  `: ` ("Token-cheap: read…", "with Shipjaw: surveys…"), which strict
+  YAML parsers reject. Claude Code's own loader tolerates it, so every
+  existing check passed. Replaced with an em dash; `smoke-check.sh` now
+  fails on an unquoted `: ` in any description.
+
 ## 2026-12-05
 
 - **Claude Code plugin + marketplace packaging.** `.claude-plugin/plugin.json`
