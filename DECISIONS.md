@@ -11,6 +11,33 @@ reconstruct it from git history.
 Mark `Status: superseded` and add one line saying what replaced it —
 don't delete an entry once it's shipped.
 
+## 2026-12-05 — GitHub benchmark triage: distribution and measurement first
+**Context:** Benchmarked the most-adopted skill/SDD repos (Superpowers,
+mattpocock/skills, Spec Kit, OpenSpec, BMAD, GSD, Agent OS, skills.sh) to
+find what would make Shipjaw a recognized skill.
+**Decision:** Adopted the gaps that are about reach and proof, not about
+new methodology: plugin + marketplace packaging (one-step install), a
+SessionStart hook (wires the continuation contract instead of asking for
+it in prose), a full-set guard for `npx skills`, and a with/without
+`claude plugin eval` benchmark whose numbers go in the README as they
+are — including where Shipjaw loses. The first run immediately found a
+real `shipjaw-ask` defect (doc budget → skipped the code → reinvented an
+existing type); fixed and re-measured. README now compares against SDD
+frameworks, not just static instruction files.
+**Alternatives / deferred:** (a) standalone "taster" skills (mattpocock
+style) — deferred: the benchmark shows a plain session already plans
+regression tests 2/3 of the time; build one only once an eval shows it
+adds a measurable Δ. (b) Codex/Gemini CLI support — deferred until
+dogfooded on one real project (Shipjaw already writes `AGENTS.md`).
+(c) Documentation Resolver — still gated (2026-09-07 entry), but when the
+trigger arrives, wire Context7 (MCP) instead of building a resolver.
+(d) Listing on awesome-lists / Anthropic directory / launch posts — the
+user's call, outward-facing.
+**Challenge:** the "tokens kept low" promise is not demonstrated on the
+golden fixture (Shipjaw ≈ +20% cost, −25% turns). Next measurement must
+use a larger, real-size fixture before that claim is repeated anywhere.
+**Status:** active
+
 ## 2026-08-16 — Roadmap docs are a backlog, not a spec
 **Context:** RFC 0001 (and every follow-on vision doc since — see the
 2026-09-07 entry below) proposes a full architecture/positioning/roadmap

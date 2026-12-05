@@ -1,0 +1,13 @@
+{
+  "name": "shipjaw",
+  "displayName": "Shipjaw",
+  "version": "2026.12.05",
+  "description": "Express, scaffold, adopt and grow production-grade TypeScript/Next.js apps: committed docs, tooling-enforced gates, token-cheap continuation, bug ⇒ regression test.",
+  "author": { "name": "XyDisorder", "url": "https://github.com/XyDisorder" },
+  "homepage": "https://github.com/XyDisorder/shipjaw",
+  "repository": "https://github.com/XyDisorder/shipjaw",
+  "license": "MIT",
+  "keywords": ["typescript", "nextjs", "scaffold", "spec-driven", "documentation", "regression", "skills"],
+  "skills": "./.claude/skills/",
+  "hooks": "./hooks/hooks.json"
+}

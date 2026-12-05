@@ -6,6 +6,8 @@ disable-model-invocation: true
 
 # shipjaw-challenge
 
+**Requires the full Shipjaw set:** this skill reads `../shipjaw-build/`. If that folder is missing, stop and tell the user to install all Shipjaw skills (`/plugin install shipjaw --marketplace XyDisorder/shipjaw`, or `npx skills add XyDisorder/shipjaw --skill '*'`) — never improvise its content.
+
 **Full challenge ritual only** (durable report + lock). Everyday plan/
 choice pushback is **built-in** in `shipjaw-ask` / `shipjaw-build` —
 see `../shipjaw-build/references/challenge-built-in.md`. This slash skill

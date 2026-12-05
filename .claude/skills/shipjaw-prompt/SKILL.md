@@ -5,6 +5,8 @@ description: Turns a rough, messy, or vague product idea into a dense build-read
 
 # shipjaw-prompt
 
+**Requires the full Shipjaw set:** this skill reads `../shipjaw-build/`. If that folder is missing, stop and tell the user to install all Shipjaw skills (`/plugin install shipjaw --marketplace XyDisorder/shipjaw`, or `npx skills add XyDisorder/shipjaw --skill '*'`) — never improvise its content.
+
 **Expression only.** Takes messy notes / a vague idea and produces a
 **build-ready product prompt** that `shipjaw-build` can consume with
 almost no rediscovery. Does **not** scaffold an app, does **not** create

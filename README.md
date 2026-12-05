@@ -188,12 +188,29 @@ report) before coding.
 
 ## Installation
 
-### In this repo
+### Claude Code — plugin (recommended)
 
-- Claude Code: `.claude/skills/*`  
-- Cursor: `.cursor/skills/*` (symlinks → single source of truth)
+```text
+/plugin install shipjaw --marketplace XyDisorder/shipjaw
+```
 
-### Global (any project)
+(Older Claude Code: `/plugin marketplace add XyDisorder/shipjaw` then
+`/plugin install shipjaw@shipjaw`.) Plugin skills are namespaced —
+`/shipjaw:shipjaw-ask`, `/shipjaw:shipjaw-build`, … — and the plugin adds a
+small SessionStart hook: inside a Shipjaw project it reminds the agent to
+start from `documentation/INDEX.md` (and to mention `/shipjaw:shipjaw-upgrade`
+when your project's stamp is behind); everywhere else it prints nothing.
+
+### Any agent — `npx skills`
+
+```sh
+npx skills add XyDisorder/shipjaw --skill '*' -a claude-code -a cursor
+```
+
+Install **all** skills: six of them read shared references from
+`shipjaw-build/`, and will stop and tell you if it's missing.
+
+### From a clone (Cursor + un-namespaced slashes)
 
 ```sh
 git clone https://github.com/XyDisorder/shipjaw.git
@@ -236,12 +253,37 @@ Closer to "`AGENTS.md` + Cursor Rules, but covering the whole project
 lifecycle instead of one static instructions file" than to a code
 generator.
 
-### Compared to the closest analogues
+### Compared to spec-driven development frameworks
 
-Cursor Rules, `AGENTS.md`, and GitHub Copilot custom instructions solve the
-same narrow problem shipjaw does — give an agent durable, low-token repo
-context — so they're the real comparison set (a UI generator like v0/Bolt
-or an ORM like Prisma is a different layer, not a competing approach).
+The closest neighbours today are the spec-driven development (SDD)
+frameworks — [Spec Kit](https://github.com/github/spec-kit),
+[OpenSpec](https://github.com/Fission-AI/OpenSpec),
+[BMAD-METHOD](https://github.com/bmad-code-org/BMAD-METHOD),
+[GSD](https://github.com/gsd-build/get-shit-done),
+[Agent OS](https://github.com/buildermethods/agent-os) — and general skill
+packs like [Superpowers](https://github.com/obra/superpowers). They are
+excellent at the *plan → tasks → implement* loop, and stack-agnostic by
+design. Shipjaw makes a narrower, opinionated bet:
+
+| | Typical SDD framework | Shipjaw |
+|---|---|---|
+| Stack | Any — rules stay generic prose | One validated profile (TS/Next, NestJS when needed) — rules **compiled** into tsconfig/eslint/CSP/Vitest/Playwright |
+| "Done" means | Tasks checked off | `run-gate.sh` green: typecheck, lint, `db:migrate`, tests, e2e + a11y, feature-module doc check |
+| Regressions | Up to the agent | Bug ⇒ failing-then-passing test; critical invariants as `BR-XXX` |
+| Next session | Re-read specs/tasks | `INDEX.md` + 1–2 files, `handoff.md` — rotated KB kept short |
+| Existing app | Usually greenfield-first | `shipjaw-adopt` — contract without a rewrite |
+| Ceremony | Fixed pipeline | Stakes-tiered: full challenge/prod-readiness only for auth, money, shared data |
+
+If you need many stacks, use one of those. If you ship TypeScript/Next and
+want the guardrails enforced by tooling rather than prose, Shipjaw is the
+opinionated version.
+
+### Compared to static instruction files
+
+Cursor Rules, `AGENTS.md`, and GitHub Copilot custom instructions solve one
+narrow slice of the same problem — give an agent durable, low-token repo
+context (a UI generator like v0/Bolt or an ORM like Prisma is a different
+layer, not a competing approach).
 
 | | Cursor Rules / `AGENTS.md` / Copilot instructions | Shipjaw |
 |---|---|---|
@@ -269,6 +311,26 @@ spec rather than diverge from it.
 | Fixes that quietly regress | Bug ⇒ failing-then-passing test |
 | "v1 scope" that's really a roadmap | Mandatory **scope trim gate** — Core action, v1 scope, Success criteria all checked for smuggled-in scope before the prompt is persisted |
 
+## Measured, not claimed
+
+`evals/` holds a behavioural benchmark run with `claude plugin eval`: each
+case copies the golden fixture into a fresh workspace and runs the same
+prompt **with and without** Shipjaw loaded, 3 runs per arm, graded by
+tool-use checks and an LLM judge. First results (2026-12-05, Opus):
+
+| Case | With Shipjaw | Without | Notes |
+|---|---|---|---|
+| Unrelated question | 3/3, skill never fires | 3/3 | always-on overhead ≈ $0.007/session |
+| Bug ⇒ regression test | 3/3 | 2/3 | root cause in domain layer + failing-first test |
+| Plan a feature in an existing app | 2/3 | 3/3 | was 1/3 before a fix the benchmark itself surfaced |
+
+Honest reading: Shipjaw runs take ~25% fewer turns but, on a fixture this
+small, cost ~20% more than a plain session — the token-saving promise is
+aimed at real, larger repos and is **not demonstrated yet** by these
+numbers. Reproduce: `claude plugin eval . --scaffold` (costs ~$3).
+Static footprint (`claude plugin details shipjaw`): ~1.9k tokens always-on
+for the 7 skill descriptions; `shipjaw-ask` ~4.5k when it fires.
+
 ## Anti-triggers (don’t use the wrong skill)
 
 - Bare start / need a project folder → **`/shipjaw`**  
@@ -288,6 +350,8 @@ spec rather than diverge from it.
 ./scripts/smoke-fixture.sh
 ./scripts/eval-skill-routing.sh
 ./scripts/eval-skill-routing-llm.sh   # real model call — run pre-release, not per-commit
+claude plugin validate . --strict      # plugin + marketplace manifests
+claude plugin eval . --scaffold        # with/without benchmark, ~$3 — pre-release
 ```
 
 - CI: `.github/workflows/smoke.yml` runs `smoke-check.sh` (which chains

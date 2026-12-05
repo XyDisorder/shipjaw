@@ -6,6 +6,8 @@ disable-model-invocation: true
 
 # shipjaw (entrypoint)
 
+**Requires the full Shipjaw set:** this skill reads `../shipjaw-build/`. If that folder is missing, stop and tell the user to install all Shipjaw skills (`/plugin install shipjaw --marketplace XyDisorder/shipjaw`, or `npx skills add XyDisorder/shipjaw --skill '*'`) — never improvise its content.
+
 **Onboarding only.** Does not scaffold code and does not write
 `source-prompt.md`. It prepares a clean working directory, then routes
 the user to the right next skill.

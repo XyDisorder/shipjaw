@@ -6,6 +6,8 @@ disable-model-invocation: true
 
 # shipjaw-upgrade
 
+**Requires the full Shipjaw set:** this skill reads `../shipjaw-build/`. If that folder is missing, stop and tell the user to install all Shipjaw skills (`/plugin install shipjaw --marketplace XyDisorder/shipjaw`, or `npx skills add XyDisorder/shipjaw --skill '*'`) — never improvise its content.
+
 **Upgrade only.** Bring docs + continuation contract in line with the
 current Shipjaw skill VERSION. Does **not** re-scaffold the app and does
 **not** implement product features.

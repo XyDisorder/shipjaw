@@ -24,7 +24,9 @@ handful of bash scripts. The bar for a change isn't "sounds right," it's
    ./scripts/eval-skill-routing.sh
    ```
    `eval-skill-routing-llm.sh` costs a real `claude -p` call — only run it
-   for routing/description changes, not every PR.
+   for routing/description changes, not every PR. If you change how a
+   skill behaves, run `claude plugin eval . --scaffold` (with/without
+   benchmark, ~$3) and report the before/after in the PR.
 3. **If you touch a skill's behavior**, add a `smoke-check.sh` assertion
    that would have failed before your fix. A prose instruction that
    nothing checks tends to silently stop being followed — see
