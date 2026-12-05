@@ -50,6 +50,21 @@
   the benchmark: both continuation cases now 3/3 with and without;
   Shipjaw ~15–25% fewer turns, still ~15–30% more $ on golden-todo.
 
+- **Real-repo benchmark + stale-handoff check.** Same with/without
+  `claude plugin eval` setup on a snapshot (git archive — committed files
+  only, no `.env*`) of a real private Shipjaw-adopted app, cases in the
+  gitignored `evals-local/`. Orientation question ("where is this project
+  at?"): Shipjaw ~$0.11 / 3–4 turns vs ~$0.31 / 7–8 — the first evidence
+  the token-saving promise holds on a real-size repo. Plan task: comparable
+  cost, Shipjaw 3/3 vs baseline 1 of 2 completed (2 baseline timeouts).
+  Found a real gap both arms fell into: the project's handoff still listed
+  3 questions the owner had answered in `decisions.md` the same day.
+  Fixed two ways: `hooks/session-start.sh` flags `decisions.md` committed
+  after `handoff.md` (git-only; verified on the real repo), and
+  `shipjaw-ask` says the handoff is a snapshot — check the newest
+  decisions before treating its questions as open. Rule alone (snapshot
+  has no git, so no hook): caught it 2 of 4 runs vs 0 of 6 baseline.
+
 ## 2026-10-07
 
 - **Added `profiles/typescript-next/prod-readiness.md`** — an on-demand,
