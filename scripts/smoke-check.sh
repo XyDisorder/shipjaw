@@ -112,6 +112,14 @@ for skill_md in "$ENTRY/SKILL.md" "$PROMPT/SKILL.md" "$SKILL/SKILL.md" "$ADOPT/S
   else
     bad "$name description needs anti-trigger (Do not / do not use / not for)"
   fi
+  # Strict YAML (npx skills / agentskills spec) rejects an unquoted
+  # plain scalar containing ": " — Claude Code tolerates it, so this broke
+  # silently: npx skills skipped shipjaw-ask + shipjaw-adopt entirely.
+  if [[ "$desc" == *": "* && "$desc" != \"* && "$desc" != \'* ]]; then
+    bad "$name description has an unquoted ': ' (invalid strict YAML)"
+  else
+    ok "$name description is strict-YAML safe"
+  fi
   if grep -qiE 'Use when|Use for' <<<"$desc"; then
     ok "$name has Use when/for triggers"
   else
