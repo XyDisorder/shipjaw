@@ -1,5 +1,47 @@
 # skill-my-website changelog
 
+## 2026-12-05
+
+- **Claude Code plugin + marketplace packaging.** `.claude-plugin/plugin.json`
+  (`"skills": "./.claude/skills/"`, same tree as before — nothing moved) and
+  `.claude-plugin/marketplace.json` (`source: "./"`) make Shipjaw installable
+  in one step: `/plugin install shipjaw --marketplace XyDisorder/shipjaw`.
+  Triggered by a GitHub benchmark of the most-adopted skill packs
+  (Superpowers, mattpocock/skills, Spec Kit, OpenSpec, BMAD, GSD, Agent OS):
+  every one installs in one command; Shipjaw needed clone + `install.sh` +
+  "keep the skills as siblings". Passes
+  `claude plugin validate . --strict --profile directory`. Plugin skills are
+  namespaced (`/shipjaw:shipjaw-ask`); `install.sh` stays for Cursor and
+  un-namespaced slashes. `smoke-check.sh` now fails if `plugin.json` /
+  `marketplace.json` versions drift from `VERSION` (a set version pins
+  plugin users until bumped).
+- **SessionStart hook (plugin installs only)** — `hooks/session-start.sh`
+  prints 3–4 factual lines only when the session opens in a Shipjaw project
+  (`documentation/INDEX.md` + `knowledge-base/`): use shipjaw-ask, INDEX
+  first, handoff next, and a one-time `/shipjaw:shipjaw-upgrade` mention if
+  the project stamp is older than the installed VERSION. Silent elsewhere.
+  Wires in what `AGENTS.md` previously only *asked* for in prose.
+- **Full-set guard for `npx skills add`** — the skills.sh CLI discovers
+  `.claude/skills/` and plugin manifests, but a partial install
+  (`--skill shipjaw-ask` alone) breaks all 47 `../shipjaw-build/`
+  references. The six dependent skills now say to stop and install the full
+  set instead of improvising; asserted by `smoke-check.sh`.
+- **First behavioural benchmark: `claude plugin eval`, with vs. without
+  Shipjaw** (`evals/<case>/`, golden-todo copied in by a scaffold script).
+  3 cases × 3 runs × 2 arms. Honest first result: unrelated request — skill
+  never fires (good), always-on overhead ≈ +$0.007/session; bug ⇒
+  regression test — with 3/3, without 2/3; **feature-plan continuation —
+  with 1/3, without 3/3.** Root cause (read in the transcripts, not
+  guessed): the "INDEX + 1–2 docs" budget made the agent skip the code it
+  was about to change, so it reinvented the existing `TodoListFilter`
+  constant the KB pointed at. Fixed in `shipjaw-ask`'s Code reads rule (the
+  doc budget doesn't limit reading the code you'll change; check KB-mapped
+  files + Grep before proposing new types). Re-run: with 2/3 (remaining
+  fail: judge strictness on an otherwise complete plan), reuses the
+  constant 3/3. Shipjaw runs take ~25% fewer turns but still cost ~20% more
+  than baseline on a fixture this small — the "tokens kept low" claim is
+  **not** demonstrated yet, and the README now says so.
+
 ## 2026-10-07
 
 - **Added `profiles/typescript-next/prod-readiness.md`** — an on-demand,

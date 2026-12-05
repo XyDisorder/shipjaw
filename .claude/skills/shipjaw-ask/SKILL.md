@@ -5,6 +5,8 @@ description: Continues, extends, fixes, or resumes work on a Shipjaw-scaffolded 
 
 # shipjaw-ask
 
+**Requires the full Shipjaw set:** this skill reads `../shipjaw-build/`. If that folder is missing, stop and tell the user to install all Shipjaw skills (`/plugin install shipjaw --marketplace XyDisorder/shipjaw`, or `npx skills add XyDisorder/shipjaw --skill '*'`) — never improvise its content.
+
 Continuation-only. Do **not** reload bootstrap discovery/architecture or
 the full `shipjaw-build` SKILL body. Trust project tooling + docs.
 
@@ -97,7 +99,11 @@ Skip only for tiny fixes inside an already-challenged phase (cite prior).
 
 Never preload `product/` or the full KB. Broad scope → new phase.
 
-**Code reads:** Grep first; offset/limit on large files.
+**Code reads:** Grep first; offset/limit on large files. The 1–2 limit is
+on **docs**, not on the code you are about to change: before proposing a
+new type, constant, helper or file, open the source files the KB maps for
+that domain (`domain-model.md` / `features-index.md` "key files") and
+Grep for an existing equivalent — reuse or extend it, say so in the plan.
 **Narration:** act; don't dump docs into chat.
 
 ## Drift protocol (docs ↔ code)

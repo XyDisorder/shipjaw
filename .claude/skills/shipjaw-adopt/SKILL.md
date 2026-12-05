@@ -5,6 +5,8 @@ description: Adopts the Shipjaw contract on an existing TypeScript/Next (or Reac
 
 # shipjaw-adopt
 
+**Requires the full Shipjaw set:** this skill reads `../shipjaw-build/`. If that folder is missing, stop and tell the user to install all Shipjaw skills (`/plugin install shipjaw --marketplace XyDisorder/shipjaw`, or `npx skills add XyDisorder/shipjaw --skill '*'`) — never improvise its content.
+
 **Adopt only.** Bring an existing app under the Shipjaw continuation
 contract **without** re-scaffolding or rewriting the product by default.
 

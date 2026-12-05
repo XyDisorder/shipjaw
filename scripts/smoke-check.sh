@@ -637,6 +637,48 @@ else
   bad "project-structure.md missing the RLS audit-false-positive (mirror-image) lesson"
 fi
 
+echo "== plugin packaging =="
+# Plugin/marketplace manifests must ship the same VERSION as the skills —
+# a set "version" pins plugin users until bumped, so a stale one silently
+# freezes every plugin install on an old Shipjaw.
+PLUGIN_JSON="$ROOT/.claude-plugin/plugin.json"
+MARKET_JSON="$ROOT/.claude-plugin/marketplace.json"
+if [[ -f "$PLUGIN_JSON" && -f "$MARKET_JSON" ]]; then
+  PV="$(grep -m1 '"version"' "$PLUGIN_JSON" | sed -E 's/.*"version": *"([^"]+)".*/\1/')"
+  MV="$(grep -m1 '"version"' "$MARKET_JSON" | sed -E 's/.*"version": *"([^"]+)".*/\1/')"
+  if [[ "$PV" == "$VER" && "$MV" == "$VER" ]]; then ok "plugin.json + marketplace.json version = VERSION ($VER)"
+  else bad "plugin version drift: VERSION=$VER plugin.json=$PV marketplace.json=$MV"; fi
+else
+  bad "missing .claude-plugin/plugin.json or marketplace.json"
+fi
+HOOK="$ROOT/hooks/session-start.sh"
+if [[ -x "$HOOK" ]]; then
+  OUT_IN="$(CLAUDE_PROJECT_DIR="$ROOT/fixtures/golden-todo" CLAUDE_PLUGIN_ROOT="$ROOT" "$HOOK")"
+  OUT_OUT="$(CLAUDE_PROJECT_DIR="$ROOT/scripts" CLAUDE_PLUGIN_ROOT="$ROOT" "$HOOK")"
+  if grep -q 'shipjaw-ask' <<<"$OUT_IN" && [[ -z "$OUT_OUT" ]]; then
+    ok "SessionStart hook: context in a Shipjaw project, silent elsewhere"
+  else
+    bad "SessionStart hook must print shipjaw-ask context in the fixture and nothing outside a Shipjaw project"
+  fi
+else
+  bad "hooks/session-start.sh missing or not executable"
+fi
+# Partial installs (npx skills add --skill one-skill) break every
+# ../shipjaw-build/ reference — each dependent skill must say so instead of
+# letting the agent improvise the missing references.
+GUARD_MISSING=""
+for s in shipjaw shipjaw-prompt shipjaw-adopt shipjaw-upgrade shipjaw-challenge shipjaw-ask; do
+  grep -q 'Requires the full Shipjaw set' "$ROOT/.claude/skills/$s/SKILL.md" || GUARD_MISSING="$GUARD_MISSING $s"
+done
+if [[ -z "$GUARD_MISSING" ]]; then ok "dependent skills carry the full-set guard"
+else bad "missing full-set guard in:$GUARD_MISSING"; fi
+# Benchmark evals (claude plugin eval) need their shared scaffold.
+if [[ -x "$ROOT/evals/_shared/copy-golden-todo.sh" ]] && ls "$ROOT"/evals/*/prompt.md >/dev/null 2>&1; then
+  ok "plugin eval cases + shared scaffold present"
+else
+  bad "evals/<case>/prompt.md or evals/_shared/copy-golden-todo.sh missing"
+fi
+
 if [[ "$FAIL" -ne 0 ]]; then
   echo
   echo "smoke-check FAILED"
