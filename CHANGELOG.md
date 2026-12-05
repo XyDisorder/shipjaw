@@ -42,6 +42,14 @@
   than baseline on a fixture this small — the "tokens kept low" claim is
   **not** demonstrated yet, and the README now says so.
 
+- **`shipjaw-ask` deduplicated: ~4.5k → ~2.5k tokens on invoke** (its
+  most-fired skill and the biggest cost line in `claude plugin details`).
+  Binding defaults, Checklist and Workflow restated the same rules three
+  times; merged into one context budget, one set of defaults (workflow's
+  implementation rules folded in), one checklist. No rule dropped. Re-ran
+  the benchmark: both continuation cases now 3/3 with and without;
+  Shipjaw ~15–25% fewer turns, still ~15–30% more $ on golden-todo.
+
 ## 2026-10-07
 
 - **Added `profiles/typescript-next/prod-readiness.md`** — an on-demand,
