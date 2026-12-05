@@ -321,15 +321,15 @@ tool-use checks and an LLM judge. First results (2026-12-05, Opus):
 | Case | With Shipjaw | Without | Notes |
 |---|---|---|---|
 | Unrelated question | 3/3, skill never fires | 3/3 | always-on overhead ≈ $0.007/session |
-| Bug ⇒ regression test | 3/3 | 2/3 | root cause in domain layer + failing-first test |
-| Plan a feature in an existing app | 2/3 | 3/3 | was 1/3 before a fix the benchmark itself surfaced |
+| Bug ⇒ regression test | 3/3 · $0.18 · 12 turns | 3/3 · $0.16 · 16 turns | root cause in domain layer + failing-first test |
+| Plan a feature in an existing app | 3/3 · $0.28 · 20 turns | 3/3 · $0.22 · 24 turns | was 1/3 before a fix the benchmark itself surfaced |
 
-Honest reading: Shipjaw runs take ~25% fewer turns but, on a fixture this
-small, cost ~20% more than a plain session — the token-saving promise is
+Honest reading: same quality, ~15–25% fewer turns, but on a fixture this
+small Shipjaw still costs ~15–30% more than a plain session — the token-saving promise is
 aimed at real, larger repos and is **not demonstrated yet** by these
 numbers. Reproduce: `claude plugin eval . --scaffold` (costs ~$3).
 Static footprint (`claude plugin details shipjaw`): ~1.9k tokens always-on
-for the 7 skill descriptions; `shipjaw-ask` ~4.5k when it fires.
+for the 7 skill descriptions; `shipjaw-ask` ~2.5k when it fires (was ~4.5k before a dedup pass).
 
 ## Anti-triggers (don’t use the wrong skill)
 
