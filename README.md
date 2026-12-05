@@ -333,7 +333,7 @@ of committed files only, cases kept out of this repo):
 
 | Case | With Shipjaw | Without |
 |---|---|---|
-| Protect an OpenAI route (plan) | 3/3 in each of 2 runs of 3 · $0.37–0.41 · 17–18 turns | 1 pass of 2 completed runs · $0.36–0.53 · 16–22 turns |
+| Protect an OpenAI route (plan) | 6/6 (two batches of 3) · $0.37–0.41 · 17–18 turns | 2/2 completed runs passed (4 aborted: 2 timeouts, 2 usage-limit) · $0.36–0.53 · 16–22 turns |
 | "Where is this project at?" | ~$0.11 · 3–4 turns | ~$0.31 · 7–8 turns |
 
 The orientation question is where the INDEX + handoff contract pays off:

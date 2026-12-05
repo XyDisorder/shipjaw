@@ -56,7 +56,8 @@
   gitignored `evals-local/`. Orientation question ("where is this project
   at?"): Shipjaw ~$0.11 / 3–4 turns vs ~$0.31 / 7–8 — the first evidence
   the token-saving promise holds on a real-size repo. Plan task: comparable
-  cost, Shipjaw 3/3 vs baseline 1 of 2 completed (2 baseline timeouts).
+  cost, both pass when they finish (Shipjaw 6/6; baseline 2/2 completed,
+  4 aborted on timeouts/usage limit) — no quality difference shown.
   Found a real gap both arms fell into: the project's handoff still listed
   3 questions the owner had answered in `decisions.md` the same day.
   Fixed two ways: `hooks/session-start.sh` flags `decisions.md` committed
