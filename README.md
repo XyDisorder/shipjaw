@@ -358,6 +358,18 @@ saving. What Shipjaw reliably adds is the docs a plain session ends up
 reading: both arms succeeded *because* the project kept a current
 `INDEX.md` + `handoff.md`. Small samples — read as direction, not proof.
 
+**On a non-Shipjaw repo** (a private plain-JavaScript Vite + React app, no
+knowledge base), 3 runs per arm:
+
+| Case | With Shipjaw | Without |
+|---|---|---|
+| Plan a "copy QR to clipboard" button | 3/3 · $0.21 · 10 turns · no skill fired | 3/3 · $0.18 · 10 turns |
+| "Adopt Shipjaw on this project" | 3/3 refuse: JS, not TS — options given, nothing touched | n/a |
+
+Shipjaw stays out of the way where it doesn't apply and refuses an
+unsupported stack instead of improvising; the ~13% extra on the first row
+is the always-on description footprint below.
+
 Static footprint (`claude plugin details shipjaw`): ~1.9k tokens always-on
 for the 7 skill descriptions; `shipjaw-ask` ~2.5k when it fires (was ~4.5k before a dedup pass).
 
