@@ -336,12 +336,27 @@ of committed files only, cases kept out of this repo):
 | Protect an OpenAI route (plan) | 6/6 (two batches of 3) · $0.37–0.41 · 17–18 turns | 2/2 completed runs passed (4 aborted: 2 timeouts, 2 usage-limit) · $0.36–0.53 · 16–22 turns |
 | "Where is this project at?" | ~$0.11 · 3–4 turns | ~$0.31 · 7–8 turns |
 
-The orientation question is where the INDEX + handoff contract pays off:
-**~65% cheaper**, half the turns. Neither arm got it fully right — the
-repo's handoff was stale (questions already answered in `decisions.md`);
-Shipjaw now flags that (SessionStart hook via git + a `shipjaw-ask` rule)
-and caught it in 2 of 4 runs, baseline 0 of 6. Small samples — read as
-direction, not proof.
+On that repo the orientation question was **~65% cheaper**, half the
+turns. Neither arm got it fully right — the repo's handoff was stale
+(questions already answered in `decisions.md`); Shipjaw now flags that
+(SessionStart hook via git + a `shipjaw-ask` rule) and caught it in 2 of 4
+runs, baseline 0 of 6.
+
+**On a second real repo** (a private Shipjaw-built Vite + React SPA, ~200
+source files, 28 phases, very up-to-date handoff), 3 runs per arm:
+
+| Case | With Shipjaw | Without |
+|---|---|---|
+| "Where is this project at?" | 3/3 · $0.14 · 8 turns | 3/3 · $0.14 · 8 turns |
+| New printer plate size (settings, not code) | 3/3 · $0.22 · 8 turns | 3/3 · $0.21 · 9 turns |
+| Plan an OBJ export next to STL/3MF | 2/3 · $0.34 · 17 turns | 1/3 · $0.36 · 17 turns |
+
+No cost difference there: when a repo's handoff is fresh and obvious, a
+plain session finds and reads it too. So the honest summary is
+**"never worse on quality, sometimes much cheaper"** — not a guaranteed
+saving. What Shipjaw reliably adds is the docs a plain session ends up
+reading: both arms succeeded *because* the project kept a current
+`INDEX.md` + `handoff.md`. Small samples — read as direction, not proof.
 
 Static footprint (`claude plugin details shipjaw`): ~1.9k tokens always-on
 for the 7 skill descriptions; `shipjaw-ask` ~2.5k when it fires (was ~4.5k before a dedup pass).
