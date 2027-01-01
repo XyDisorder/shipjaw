@@ -46,6 +46,7 @@ rewrite). After adopt, continue with `shipjaw-ask`.
 | No Open-when column in INDEX | Add it on next INDEX edit |
 | Flat / non-canonical folders | Don't move the tree unless the task requires it; record actual layout in architecture.md |
 | Missing eslint/tsconfig strict bits | Add only the missing flags/files from `templates/scaffold/` (**idempotent** — don't overwrite custom rules) |
+| eslint has no `shipjaw/*-boundary` blocks | If the app has `domain/` / `application/` folders, merge both blocks (and their constants) from the scaffold `eslint.config.mjs`, then run lint. Existing violations: set the rule to `warn`, list them as gaps in architecture.md, switch back to `error` once fixed |
 | No `AGENTS.md` / `.cursor/rules/shipjaw.mdc` | Copy from scaffold kit if missing (idempotent) |
 | INDEX lacks continuation banner | Add the shipjaw-ask pointer at the top on next INDEX edit |
 | Types/consts/helpers dumped in UI or `lib/utils.ts` | On touched code, relocate per `project-structure.md` placement table (don't mass-move unrelated files) |

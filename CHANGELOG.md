@@ -1,5 +1,22 @@
 # skill-my-website changelog
 
+## 2027-01-01
+
+- **The dependency rule is now compiled into the scaffold ESLint config.**
+  "`domain` never imports the other layers" was prose only, while the
+  README promised compiled rules: lint stayed green on a Drizzle import in
+  `domain/`. Two blocks in `templates/scaffold/eslint.config.mjs`
+  (`shipjaw/domain-boundary`, `shipjaw/application-boundary`) use ESLint's
+  built-in `no-restricted-imports` / `no-restricted-globals`, no new
+  dependency. Tests are exempt; zod stays allowed in domain and Nest
+  decorators in application, both common in real projects. Not caught:
+  dynamic `import()`.
+- `scripts/smoke-eslint-boundaries.sh` (new CI step) runs the real template
+  on 13 forbidden and 9 allowed imports. Also run read-only on the real
+  projects on disk: no false positives, and no existing violations either.
+- Existing apps: `migration.md` says how to merge the blocks.
+- Rejected: a dedicated rules engine (DSL/runtime), which would redo ESLint.
+
 ## 2026-12-05b
 
 - **Fix: `npx skills add` silently skipped `shipjaw-ask` and

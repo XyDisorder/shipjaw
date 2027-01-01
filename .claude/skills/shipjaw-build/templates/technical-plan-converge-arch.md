@@ -45,7 +45,8 @@ adapters, typed errors, and ownership-based types/constants/helpers.
 2. P1 — composition root + one port for the main write use-case
 3. P1 — thin the hottest Server Action / Route Handler
 4. P2 — constants/types extraction and utils-bag breakup (on touch)
-5. Optional later — eslint `no-restricted-imports` boundaries
+5. Once the layers exist — add the `shipjaw/*-boundary` blocks from the
+   scaffold `eslint.config.mjs` so the gate keeps them clean
 
 ## Tasks
 - [ ] Record gaps in `knowledge-base/architecture.md` (done at adopt)

@@ -390,6 +390,7 @@ for the 7 skill descriptions; `shipjaw-ask` ~2.5k when it fires (was ~4.5k befor
 ```sh
 ./scripts/smoke-check.sh
 ./scripts/smoke-fixture.sh
+./scripts/smoke-eslint-boundaries.sh   # needs npm + network
 ./scripts/eval-skill-routing.sh
 ./scripts/eval-skill-routing-llm.sh   # real model call — run pre-release, not per-commit
 claude plugin validate . --strict      # plugin + marketplace manifests
