@@ -11,6 +11,49 @@ reconstruct it from git history.
 Mark `Status: superseded` and add one line saying what replaced it —
 don't delete an entry once it's shipped.
 
+## 2026-12-17 — "Engineering memory layer" critique: freshness first, engine parked
+**Context:** External critique proposing to reposition Shipjaw as an
+"engineering memory & intelligence layer": typed knowledge graph
+(FEAT/BR/ADR/INC/LESSON… + relations), 8-level confidence statuses with
+provenance, domain Knowledge Packs (booking, payments…), cross-project
+learning, a stake-aware context selector, a TypeScript engine (Zod,
+SQLite FTS5, ts-morph, MCP), longitudinal benchmarks. Same triage rule as
+the 2026-08-16 entry.
+**Decision:** Its sharpest point is real and already measured: knowledge
+can be structurally fresh and semantically wrong (stale handoff caught in
+only 2/4 runs; `validate-docs-drift.sh` checks paths/age, not meaning).
+Act on that only, cheapest first:
+1. **Measure first** — `evals/stale-business-rule`: BR-001 says 50, code
+   enforces 20, user asks "50 → 100"; graded on whether the divergence is
+   flagged. `validate-docs-drift.sh` passes on that fixture (only warns
+   about the planned test path), confirming the gap.
+   **Result (4 runs/arm, Opus):** with 4/4 · ~$0.19, without 4/4 ·
+   ~$0.17, Δ 0. Both arms catch it: changing the limit forces reading the
+   constant, so the divergence sits on the task's own path. The case does
+   not discriminate; the real-repo 2/4 failure was an orientation question
+   on ~200 files where the code is never opened. A discriminating case
+   needs a divergence *off* the task path, on a real-size repo.
+2. Then, only if a discriminating eval shows the gap: evidence in BR frontmatter
+   (`verified_by` + `last_verified`) checked by the drift script; 3 statuses
+   only (declared / verified / stale), not 8.
+3. Stakes-tiered context budget in `shipjaw-ask` (same two-tier shape as
+   `challenge-built-in.md`) instead of the fixed "1–2 docs" cap.
+4. A curated `lessons/` folder in this repo with `applies_when` tags —
+   formalizes the bug → Core principle / template-fix loop that already
+   gives the cumulative "10th project better than the 1st" effect.
+**Alternatives / parked:** TS engine + graph index (a different product,
+same order of effort as the gated Documentation Resolver); speculative
+domain Knowledge Packs (the critique's own §13 warns against unvalidated
+generated knowledge — write a pack only from a real dogfooded project and
+an eval Δ, per the 2026-12-05 entry); personal cross-project memory with
+anonymization pipeline (confidentiality risk); 10 new commands. Kept as a
+good idea for later: a multi-session longitudinal benchmark (matches the
+2026-12-05 "bigger real fixture" challenge). Not yet checked: the
+critique's claims about `shipjaw-prompt` product challenge.
+**Challenge:** n/a — process/backlog decision; step 2+ each get their own
+challenge when built.
+**Status:** active
+
 ## 2026-12-05 — GitHub benchmark triage: distribution and measurement first
 **Context:** Benchmarked the most-adopted skill/SDD repos (Superpowers,
 mattpocock/skills, Spec Kit, OpenSpec, BMAD, GSD, Agent OS, skills.sh) to
