@@ -21,6 +21,7 @@ handful of bash scripts. The bar for a change isn't "sounds right," it's
    ```sh
    ./scripts/smoke-check.sh     # structural checks across every skill
    ./scripts/smoke-fixture.sh   # golden fixture (fixtures/golden-todo/)
+   ./scripts/smoke-eslint-boundaries.sh  # scaffold eslint layer rules (npm + network)
    ./scripts/eval-skill-routing.sh
    ```
    `eval-skill-routing-llm.sh` costs a real `claude -p` call — only run it

@@ -7,7 +7,7 @@
       "name": "shipjaw",
       "source": "./",
       "description": "Prompt → docs → scaffold → v1 behind a gate, then token-cheap continuation (INDEX.md + 1–2 files).",
-      "version": "2026.12.05b",
+      "version": "2027.01.01",
       "category": "development",
       "tags": ["typescript", "nextjs", "spec-driven", "documentation"]
     }

@@ -22,7 +22,10 @@
   `application`, no business logic here.
 - **Dependency rule**: arrows only point inward (presentation →
   application → domain; infrastructure → application's ports → domain).
-  `domain` never imports anything from the other three layers.
+  `domain` never imports anything from the other three layers. Compiled
+  into the scaffold `eslint.config.mjs` (`shipjaw/domain-boundary`,
+  `shipjaw/application-boundary`), so `lint` fails on a violation; fix the
+  import, don't disable the rule.
 
 ## Canonical trees (pick one — do not invent a third)
 

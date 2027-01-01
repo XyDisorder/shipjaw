@@ -12,6 +12,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: ./scripts/smoke-check.sh
+      - run: ./scripts/smoke-eslint-boundaries.sh
 
   release:
     needs: smoke-check
